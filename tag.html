@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FetchTag - Max</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f9f9f9;
+    text-align: center;
+  }
+  .header {
+    background-color: #4CAF50;
+    color: white;
+    padding: 1rem;
+    font-size: 1.5rem;
+  }
+  .dog-pic {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    margin: 1rem auto;
+    object-fit: cover;
+  }
+  .tabs {
+    display: flex;
+    justify-content: center;
+    margin: 1rem 0;
+  }
+  .tab {
+    padding: 0.5rem 1rem;
+    margin: 0 0.2rem;
+    background: #eee;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+  .tab.active {
+    background: #4CAF50;
+    color: white;
+  }
+  .content {
+    max-width: 400px;
+    margin: auto;
+    text-align: left;
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+  }
+</style>
+</head>
+<body>
+
+<div class="header">Hi! My name is Max 🐶</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="showTab('contact')">Contact</div>
+  <div class="tab" onclick="showTab('medical')">Medical Info</div>
+  <div class="tab" onclick="showTab('notes')">Notes</div>
+</div>
+
+<div class="content" id="contact">
+  <h3>Contact Info</h3>
+  <p>Owner: Jane Doe</p>
+  <p>Phone: (123) 456-7890</p>
+  <p>Address: 123 Park Lane, Cityville</p>
+</div>
+
+<div class="content" id="medical" style="display:none;">
+  <h3>Medical Info</h3>
+  <p>Allergies: None</p>
+  <p>Medications: Heartworm prevention (monthly)</p>
+  <p>Vet: City Vet Clinic - (987) 654-3210</p>
+</div>
+
+<div class="content" id="notes" style="display:none;">
+  <h3>Notes</h3>
+  <p>Loves treats, friendly but can be shy around strangers.</p>
+</div>
+
+<script>
+function showTab(tabName) {
+  document.querySelectorAll('.content').forEach(c => c.style.display = 'none');
+  document.getElementById(tabName).style.display = 'block';
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelector(`.tab[onclick*="${tabName}"]`).classList.add('active');
+}
+</script>
+
+</body>
+</html>
